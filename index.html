@@ -1,0 +1,760 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --k-black:#000000;
+  --k-white:#ffffff;
+  --k-accent:#b21235;
+  --k-gold:#f9a200;
+  --k-gray-hero:#dbdbdb;
+  --k-gray-light:#f5f5f5;
+  --k-gray-div:#e0e0e0;
+  --k-gray-mid:#808080;
+  --k-gray-bdr:#b3b3b3;
+  --k-footer-bg:#141414;
+  --k-pad:96px;
+}
+body{font-family:'DM Sans',sans-serif;color:#111;background:transparent;font-size:13px}
+.ds{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+
+.ds-header{background:#000;padding:24px 28px 20px;border-bottom:0.5px solid #222}
+.ds-kicker{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:0.14em;color:#b21235;text-transform:uppercase;margin-bottom:6px}
+.ds-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;text-transform:uppercase;letter-spacing:-0.01em}
+.ds-sub{font-size:12px;color:#808080;margin-top:4px;font-weight:400}
+
+.tab-bar{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);overflow-x:auto;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab{font-size:11px;font-weight:500;color:var(--color-text-secondary);background:none;border:none;border-bottom:2px solid transparent;padding:10px 18px;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.tab:hover{color:var(--color-text-primary)}
+.tab.on{color:#b21235;border-bottom-color:#b21235}
+
+.pane{display:none;padding:24px 28px 28px}
+.pane.on{display:block}
+
+.sec{font-size:10px;font-weight:500;letter-spacing:0.13em;color:#b21235;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.sec::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px 16px}
+.clabel{font-size:10px;letter-spacing:0.1em;color:var(--color-text-secondary);text-transform:uppercase;margin-bottom:10px}
+
+.swatch-blk{border-radius:var(--border-radius-md);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.swatch-color{height:44px;width:100%}
+.swatch-info{padding:9px 11px;background:var(--color-background-primary)}
+.swatch-var{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;font-family:monospace}
+.swatch-hex{font-size:10px;color:var(--color-text-secondary);font-family:monospace}
+.swatch-role{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+
+.type-row{display:flex;align-items:center;gap:0;border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 0}
+.type-row:last-child{border-bottom:none}
+.type-meta{width:160px;flex-shrink:0}
+.type-token{font-size:10px;font-family:monospace;color:#b21235;background:rgba(178,18,53,.08);padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:3px}
+.type-spec{font-size:10px;color:var(--color-text-secondary);line-height:1.5}
+.type-preview{flex:1}
+
+.sp-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sp-name{font-size:10px;color:var(--color-text-secondary);font-family:monospace;min-width:110px}
+.sp-track{flex:1;height:18px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:2px;overflow:hidden}
+.sp-fill{height:100%;background:rgba(178,18,53,.18);border-right:2px solid #b21235}
+.sp-val{font-size:10px;color:#b21235;font-family:monospace;min-width:34px;text-align:right}
+
+.comp-preview{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+.k-btn-primary{background:#b21235;color:#fff;font-family:'DM Sans',sans-serif;font-weight:900;font-size:12px;letter-spacing:0.02em;text-transform:uppercase;padding:10px 18px;border:none;cursor:pointer}
+.k-btn-ghost{background:#fff;color:#000;font-family:'DM Sans',sans-serif;font-weight:500;font-size:12px;border:1px solid #b3b3b3;padding:9px 17px;cursor:pointer}
+.k-btn-ghost:hover{border-color:#000}
+.k-bundle-btn{background:#fff;color:#000;font-family:'DM Sans',sans-serif;font-size:12px;border:1px solid #b3b3b3;padding:8px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:140px}
+.k-bundle-btn.sel{border:2px solid #000}
+
+.k-promo{background:#b21235;color:#fff;height:24px;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:0.03em;font-weight:400}
+.k-nav{background:#000;height:44px;display:flex;align-items:center;padding:0 20px;gap:20px}
+.k-nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;text-transform:uppercase}
+.k-nav-link{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:0.04em}
+
+.k-stat-val{font-weight:800;font-size:24px;color:#b21235;line-height:1.2;font-family:'DM Sans',sans-serif}
+.k-stat-label{font-size:11px;font-weight:400;color:#000;font-family:'DM Sans',sans-serif}
+
+.review-card-prev{border:1px solid #e0e0e0;padding:16px;background:#fff}
+.rc-name{font-weight:700;font-size:18px;line-height:1.1;color:#000;font-family:'DM Sans',sans-serif}
+.rc-bio{font-size:11px;color:#555;margin-top:2px}
+.rc-stars{color:#b21235;font-size:18px}
+.rc-divider{height:1px;background:#e6e6e6;margin:6px 0}
+.rc-text{font-size:12px;color:#1f1f1f;line-height:1.65;font-family:'DM Sans',sans-serif}
+
+.compare-tbl{border-collapse:collapse;border:1px solid #b3b3b3;width:100%}
+.compare-tbl td,.compare-tbl th{padding:7px 16px;font-size:11px;border-right:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;white-space:nowrap}
+.compare-tbl th{background:#000;color:#fff;font-weight:400;font-size:10px;letter-spacing:0.06em;text-transform:uppercase}
+.compare-tbl tr:nth-child(odd) td{background:#fff}
+.compare-tbl tr:nth-child(even) td{background:#f5f5f5}
+.compare-tbl td.best{color:#b21235;font-weight:700}
+.compare-tbl td.bold{font-weight:700}
+
+.calc-dark{background:#000;color:#fff;padding:16px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.calc-col-prev{display:flex;flex-direction:column;gap:4px}
+.calc-col-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#fff;font-weight:500}
+.calc-col-val{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff}
+.calc-col-val.accent{color:#b21235}
+.calc-arrow-prev{font-size:16px;color:#fff}
+.calc-bar-prev{background:none;border:none;accent-color:#b21235;width:100px;cursor:pointer}
+
+.bundle-card-prev{background:#fff;border:1px solid #e0e0e0;padding:16px}
+.bc-name{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;margin-bottom:4px}
+.bc-desc{font-size:11px;color:#555;margin-bottom:10px;line-height:1.5}
+.bc-price{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;margin-bottom:12px}
+.bc-cta{background:#b21235;color:#fff;font-family:'DM Sans',sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;padding:10px;display:block;text-align:center;border:none;cursor:pointer}
+
+.motion-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.motion-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:11px 13px}
+.motion-label{font-size:10px;letter-spacing:0.08em;color:var(--color-text-secondary);text-transform:uppercase;margin-bottom:4px}
+.motion-val{font-size:11px;font-family:monospace;color:var(--color-text-primary)}
+
+.anim-box{width:40px;height:40px;background:#b21235;border-radius:4px;cursor:pointer;transition:opacity 0.45s ease,transform 0.45s ease}
+.anim-box:hover{opacity:1;transform:translateY(0)}
+.anim-box.hidden{opacity:0;transform:translateY(14px)}
+
+.footer-prev{background:#000;color:#fff;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.footer-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:16px}
+.footer-copy{font-size:10px}
+
+</style>
+
+<div class="ds">
+
+  <div class="ds-header">
+    <div class="ds-kicker">Código fuente real · price-conscious.html</div>
+    <div class="ds-title">KOVA NIMBVX PRO — Design System</div>
+    <div class="ds-sub">Extraído directamente del CSS del proyecto · Syne + DM Sans · Base blanca · Accent #B21235</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab on" onclick="sw('colors')">Colores</button>
+    <button class="tab" onclick="sw('type')">Tipografía</button>
+    <button class="tab" onclick="sw('space')">Espaciado</button>
+    <button class="tab" onclick="sw('comps')">Componentes</button>
+    <button class="tab" onclick="sw('motion')">Motion</button>
+    <button class="tab" onclick="sw('tokens')">Tokens CSS</button>
+  </div>
+
+  <div class="pane on" id="pane-colors">
+    <div class="sec">Paleta principal</div>
+    <div class="row4" style="margin-bottom:16px">
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#000000"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--black</div>
+          <div class="swatch-hex">#000000</div>
+          <div class="swatch-role">Nav · footer · tablas header · secciones oscuras</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#ffffff;border-bottom:0.5px solid #e0e0e0"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--white</div>
+          <div class="swatch-hex">#ffffff</div>
+          <div class="swatch-role">Background base · cards · hero info</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#b21235"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--accent</div>
+          <div class="swatch-hex">#B21235</div>
+          <div class="swatch-role">CTA · promo bar · stats · estrellas · save badges</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#f9a200"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--gold</div>
+          <div class="swatch-hex">#F9A200</div>
+          <div class="swatch-role">Rating stars (★★★★★)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Grises</div>
+    <div class="row4">
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#dbdbdb"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--gray-hero</div>
+          <div class="swatch-hex">#DBDBDB</div>
+          <div class="swatch-role">Hero image background placeholder</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#f5f5f5"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--gray-light</div>
+          <div class="swatch-hex">#F5F5F5</div>
+          <div class="swatch-role">Rows pares en tablas (zebra even)</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#e0e0e0"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--gray-div</div>
+          <div class="swatch-hex">#E0E0E0</div>
+          <div class="swatch-role">Separadores · review divider · table row borders</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#808080"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--gray-mid</div>
+          <div class="swatch-hex">#808080</div>
+          <div class="swatch-role">Texto secundario · descripciones · muted</div>
+        </div>
+      </div>
+    </div>
+    <div class="row4">
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#b3b3b3"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--gray-bdr</div>
+          <div class="swatch-hex">#B3B3B3</div>
+          <div class="swatch-role">Bordes de bundle buttons · tablas · cards</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#141414"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">--footer-bg</div>
+          <div class="swatch-hex">#141414</div>
+          <div class="swatch-role">Footer background (no puro black)</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#383838"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">(inline)</div>
+          <div class="swatch-hex">#383838</div>
+          <div class="swatch-role">Border entre celdas en rows oscuras (hi)</div>
+        </div>
+      </div>
+      <div class="swatch-blk">
+        <div class="swatch-color" style="background:#9a0f2e"></div>
+        <div class="swatch-info">
+          <div class="swatch-var">(hover)</div>
+          <div class="swatch-hex">#9A0F2E</div>
+          <div class="swatch-role">Accent oscuro en hover de CTA buttons</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:8px">Usos por contexto</div>
+    <div class="row2">
+      <div class="card">
+        <div class="clabel">Sobre fondo negro</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="background:#fff;color:#000;font-size:11px;padding:3px 8px">Texto blanco</span>
+          <span style="background:#b21235;color:#fff;font-size:11px;padding:3px 8px">Accent rojo</span>
+          <span style="background:#808080;color:#fff;font-size:11px;padding:3px 8px">Muted</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="clabel">Sobre fondo blanco</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="background:#000;color:#fff;font-size:11px;padding:3px 8px">Texto negro</span>
+          <span style="background:#b21235;color:#fff;font-size:11px;padding:3px 8px">Accent</span>
+          <span style="background:#f5f5f5;color:#555;border:0.5px solid #e0e0e0;font-size:11px;padding:3px 8px">Surface</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-type">
+    <div class="sec">Familias tipográficas</div>
+    <div class="row2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="clabel">Syne · Display / Headings / Nav</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--color-text-primary);line-height:1.1;text-transform:uppercase">KOVA NIMBVX PRO</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px;font-family:monospace">Syne 700/800 · display, h1, h2, nav, footer brand, bundle prices</div>
+      </div>
+      <div class="card">
+        <div class="clabel">DM Sans · Body / UI</div>
+        <div style="font-family:'DM Sans',sans-serif;font-weight:300;font-size:14px;color:var(--color-text-primary);line-height:1.65">Carbon-plated daily trainer, race-day ready.</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px;font-family:monospace">DM Sans 300–900 · body, labels, buttons, reviews, specs</div>
+      </div>
+    </div>
+
+    <div class="sec">Escala tipográfica (desde el CSS real)</div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">hero__title</span>
+        <div class="type-spec">Syne 800 · 30px<br>uppercase · lh 1.1</div>
+      </div>
+      <div class="type-preview" style="font-family:'Syne',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;line-height:1.1;color:var(--color-text-primary)">KOVA NIMBVX PRO</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">hero__price</span>
+        <div class="type-spec">Syne 700 · 32px</div>
+      </div>
+      <div class="type-preview" style="font-family:'Syne',sans-serif;font-weight:700;font-size:26px;color:var(--color-text-primary)">$229 USD</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">section-title</span>
+        <div class="type-spec">Syne 800 · 22px<br>uppercase</div>
+      </div>
+      <div class="type-preview" style="font-family:'Syne',sans-serif;font-weight:800;font-size:19px;text-transform:uppercase;color:var(--color-text-primary)">Cost Per Kilometre</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">stat__value</span>
+        <div class="type-spec">DM Sans 800 · 28px<br>color: --accent</div>
+      </div>
+      <div class="type-preview" style="font-weight:800;font-size:24px;color:#b21235;font-family:'DM Sans',sans-serif">~700km</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">calc-col__value</span>
+        <div class="type-spec">Syne 800 · 28px<br>color: white (dark bg)</div>
+      </div>
+      <div class="type-preview" style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--color-text-primary)">50 km</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">nav__brand</span>
+        <div class="type-spec">Syne 800 · 24px<br>uppercase · on black</div>
+      </div>
+      <div class="type-preview">
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--color-text-primary);text-transform:uppercase">KOVA</span>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">nav__links</span>
+        <div class="type-spec">Syne 700 · 13px<br>uppercase · ls 0.04em</div>
+      </div>
+      <div class="type-preview" style="display:flex;gap:20px">
+        <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--color-text-primary)">Products</span>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--color-text-primary)">Technology</span>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">bundle-select__label</span>
+        <div class="type-spec">Syne 700 · 18px · lh 1</div>
+      </div>
+      <div class="type-preview" style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--color-text-primary)">Select a bundle</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">review-card__name</span>
+        <div class="type-spec">DM Sans 700 · 24px · lh 1.1</div>
+      </div>
+      <div class="type-preview" style="font-weight:700;font-size:20px;line-height:1.1;color:var(--color-text-primary)">Tom R.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">body / review text</span>
+        <div class="type-spec">DM Sans 400 · 13px · lh 1.65</div>
+      </div>
+      <div class="type-preview" style="font-size:13px;font-weight:400;color:var(--color-text-primary);line-height:1.65">"At $229 for 700km that's $0.33/km. Nothing else comes close."</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">promo / labels</span>
+        <div class="type-spec">DM Sans 400 · 11px · ls 0.03em</div>
+      </div>
+      <div class="type-preview" style="font-size:11px;font-weight:400;letter-spacing:0.03em;color:var(--color-text-secondary)">FREE SHIPPING ON ORDERS $150+</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <span class="type-token">calc-col__label</span>
+        <div class="type-spec">DM Sans 500 · 10px<br>uppercase · ls 0.1em</div>
+      </div>
+      <div class="type-preview" style="font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-secondary)">Your weekly mileage</div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-space">
+    <div class="sec">Escala de espaciado</div>
+    <div style="margin-bottom:20px">
+      <div class="sp-row">
+        <span class="sp-name">--pad = 96px</span>
+        <div class="sp-track"><div class="sp-fill" style="width:75%"></div></div>
+        <span class="sp-val">96px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">section padding</span>
+        <div class="sp-track"><div class="sp-fill" style="width:50%"></div></div>
+        <span class="sp-val">48px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">section (mobile)</span>
+        <div class="sp-track"><div class="sp-fill" style="width:33%"></div></div>
+        <span class="sp-val">40px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">hero__info pad</span>
+        <div class="sp-track"><div class="sp-fill" style="width:50%"></div></div>
+        <span class="sp-val">48px top/bottom</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">hero__purchase gap</span>
+        <div class="sp-track"><div class="sp-fill" style="width:25%"></div></div>
+        <span class="sp-val">24px top</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">reviews grid gap</span>
+        <div class="sp-track"><div class="sp-fill" style="width:25%"></div></div>
+        <span class="sp-val">24px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">review-card pad</span>
+        <div class="sp-track"><div class="sp-fill" style="width:25%"></div></div>
+        <span class="sp-val">24px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">bundle-card pad</span>
+        <div class="sp-track"><div class="sp-fill" style="width:24%"></div></div>
+        <span class="sp-val">28px top / 24px sides</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">nav__links gap</span>
+        <div class="sp-track"><div class="sp-fill" style="width:38%"></div></div>
+        <span class="sp-val">36px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">nav__actions gap</span>
+        <div class="sp-track"><div class="sp-fill" style="width:21%"></div></div>
+        <span class="sp-val">20px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">bundle-btn pad</span>
+        <div class="sp-track"><div class="sp-fill" style="width:13%"></div></div>
+        <span class="sp-val">10px 16px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">CTA hero pad</span>
+        <div class="sp-track"><div class="sp-fill" style="width:18%"></div></div>
+        <span class="sp-val">18px 28px</span>
+      </div>
+      <div class="sp-row">
+        <span class="sp-name">compare-cell pad</span>
+        <div class="sp-track"><div class="sp-fill" style="width:12%"></div></div>
+        <span class="sp-val">9px 24px</span>
+      </div>
+    </div>
+
+    <div class="sec">Breakpoints responsive</div>
+    <div class="row3">
+      <div class="card">
+        <div class="clabel">Desktop</div>
+        <div style="font-family:monospace;font-size:11px;color:var(--color-text-primary)">≥ 900px</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">--pad: 96px · 3 cols grid</div>
+      </div>
+      <div class="card">
+        <div class="clabel">Tablet</div>
+        <div style="font-family:monospace;font-size:11px;color:var(--color-text-primary)">≤ 900px</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">--pad: 40px · 2 cols bundles</div>
+      </div>
+      <div class="card">
+        <div class="clabel">Mobile</div>
+        <div style="font-family:monospace;font-size:11px;color:var(--color-text-primary)">≤ 768px</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">--pad: 20px · 1 col · nav oculto</div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:8px">Border radius (sin border-radius generalizado)</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.7">El proyecto usa <strong style="font-weight:500;color:var(--color-text-primary)">0 border-radius</strong> en la mayoría de componentes — buttons, cards, bundle-btns, review-cards, bundle-cards. Es una decisión de diseño deliberada: estética angular y editorial. Solo el hero image usa overflow:hidden implícito. No hay rounded corners definidos en el sistema.</div>
+  </div>
+
+  <div class="pane" id="pane-comps">
+    <div class="sec">Promo bar + Nav</div>
+    <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden;margin-bottom:16px">
+      <div class="k-promo">FREE SHIPPING ON ORDERS $150+&nbsp;&nbsp;·&nbsp;&nbsp;KOVA NIMBVX PRO — DAILY TRAINER, RACE-DAY READY</div>
+      <div class="k-nav">
+        <span class="k-nav-brand">KOVA</span>
+        <span class="k-nav-link" style="margin-left:auto">Products</span>
+        <span class="k-nav-link">Technology</span>
+        <span class="k-nav-link">Athletes</span>
+        <span class="k-nav-link">About</span>
+      </div>
+    </div>
+
+    <div class="sec">Buttons</div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="clabel">Button variants</div>
+      <div class="comp-preview">
+        <button class="k-btn-primary">VIEW BUNDLES &amp; SAVE</button>
+        <button class="k-btn-primary" style="font-size:11px;padding:8px 14px">ADD TO CART</button>
+        <button class="k-btn-ghost">View Specs</button>
+      </div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:10px;line-height:1.6">Primary: bg <span style="font-family:monospace">#B21235</span> · hover invierte a white + inset border 2px<br>Ghost: bg white · border <span style="font-family:monospace">#B3B3B3</span> · hover border black<br>Sin border-radius en ningún button</div>
+    </div>
+
+    <div class="sec">Bundle selector</div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="clabel">Bundle buttons (hero__purchase)</div>
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:280px">
+        <button class="k-bundle-btn">
+          <span style="font-weight:700;font-size:12px">Base &nbsp; $229</span>
+        </button>
+        <button class="k-bundle-btn sel">
+          <span style="font-weight:700;font-size:12px">Training Pack &nbsp; $259</span>
+          <span style="font-weight:700;font-size:11px;color:#b21235">save $20</span>
+        </button>
+        <button class="k-bundle-btn">
+          <span style="font-weight:700;font-size:12px">Race Ready &nbsp; $289</span>
+          <span style="font-weight:700;font-size:11px;color:#b21235">save $50</span>
+        </button>
+      </div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:10px">width: 280px fijo · border 1px <span style="font-family:monospace">#B3B3B3</span> · selected: border 2px black</div>
+    </div>
+
+    <div class="sec">Calculadora (sección oscura)</div>
+    <div style="border-radius:var(--border-radius-md);overflow:hidden;margin-bottom:12px">
+      <div class="calc-dark">
+        <div class="calc-col-prev">
+          <span class="calc-col-label">Your weekly mileage</span>
+          <span class="calc-col-val">50 km</span>
+          <input class="calc-bar-prev" type="range" min="10" max="150" value="50">
+          <span style="font-size:11px;color:#fff">per week</span>
+        </div>
+        <span class="calc-arrow-prev">→</span>
+        <div class="calc-col-prev">
+          <span class="calc-col-label">Shoe lasts</span>
+          <span class="calc-col-val">14 wks</span>
+          <span style="font-size:11px;color:#fff">~3.2 months</span>
+        </div>
+        <span class="calc-arrow-prev">→</span>
+        <div class="calc-col-prev">
+          <span class="calc-col-label">Cost per km</span>
+          <span class="calc-col-val accent">$0.33</span>
+          <span style="font-size:11px;color:#fff">regardless of mileage</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Tabla comparativa</div>
+    <div style="margin-bottom:16px;overflow-x:auto">
+      <table class="compare-tbl">
+        <thead><tr>
+          <th>Shoe</th><th>Price</th><th>Lifespan</th><th>Cost / km</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>KOVA NIMBVX PRO</td><td class="bold">$229</td><td class="bold">~700km</td><td class="best bold">$0.33</td></tr>
+          <tr><td>Saucony Endorphin Pro 3</td><td>$225</td><td>~400km</td><td>$0.56</td></tr>
+          <tr><td>Adidas Adizero Adios Pro 3</td><td>$250</td><td>~350km</td><td>$0.71</td></tr>
+          <tr><td>Nike Vaporfly 3</td><td>$260</td><td>~300km</td><td>$0.87</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">Stat blocks</div>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;margin-bottom:16px;padding:16px 0">
+      <div style="text-align:center">
+        <div class="k-stat-val">~700km</div>
+        <div class="k-stat-label">Rated lifespan</div>
+      </div>
+      <div style="text-align:center">
+        <div class="k-stat-val">REACTFOAM+</div>
+        <div class="k-stat-label">Dual-density midsole</div>
+      </div>
+      <div style="text-align:center">
+        <div class="k-stat-val">$0.33</div>
+        <div class="k-stat-label">Cost per km</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:16px">stat__value: DM Sans 800 · 28px · color <span style="font-family:monospace">#B21235</span> · stat__label: DM Sans 400 · 12px · black · gap 2px</div>
+
+    <div class="sec">Review cards</div>
+    <div class="row3">
+      <div class="review-card-prev">
+        <p class="rc-name">Tom R.</p>
+        <p class="rc-bio">Budget-conscious · 580km/year</p>
+        <p class="rc-bio">Verified Purchase · 620km logged</p>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-divider"></div>
+        <p class="rc-text">"Still going strong at 800km. No breakdown. Zero regrets."</p>
+      </div>
+      <div class="review-card-prev">
+        <p class="rc-name">Yuki S.</p>
+        <p class="rc-bio">r/running · 4×/week</p>
+        <p class="rc-bio">Verified Purchase · 510km logged</p>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-divider"></div>
+        <p class="rc-text">"$0.33/km. Nothing else in this range comes close."</p>
+      </div>
+      <div class="review-card-prev">
+        <p class="rc-name">Dana C.</p>
+        <p class="rc-bio">Semi-structured · 720km/year</p>
+        <p class="rc-bio">Verified Purchase · 430km logged</p>
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-divider"></div>
+        <p class="rc-text">"Got the Training Pack. Saved $20. Worth it."</p>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-top:10px;margin-bottom:16px">border: 1px solid <span style="font-family:monospace">#E0E0E0</span> · padding 24px · sin border-radius · stars color <span style="font-family:monospace">#B21235</span> (no gold) · divider 1px <span style="font-family:monospace">#E6E6E6</span></div>
+
+    <div class="sec">Bundle cards (sección oscura)</div>
+    <div style="background:#000;padding:20px;border-radius:var(--border-radius-md)">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div class="bundle-card-prev">
+          <div class="bc-name">Shoe Only</div>
+          <div class="bc-desc">NIMBVX PRO — the daily trainer, race-day ready.</div>
+          <div class="bc-price">$229</div>
+          <button class="bc-cta">Add to Cart</button>
+        </div>
+        <div class="bundle-card-prev">
+          <div class="bc-name">Training Pack</div>
+          <div class="bc-desc">Shoe + socks (×2) + mesh laundry bag.</div>
+          <div class="bc-price">$259</div>
+          <button class="bc-cta">Add to Cart</button>
+        </div>
+        <div class="bundle-card-prev">
+          <div class="bc-name">Race Ready</div>
+          <div class="bc-desc">Shoe + race laces + foam roller + training plan.</div>
+          <div class="bc-price">$289</div>
+          <button class="bc-cta">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:16px">Footer</div>
+    <div style="border-radius:var(--border-radius-md);overflow:hidden">
+      <div class="footer-prev">
+        <div style="display:flex;align-items:center;gap:24px">
+          <span class="footer-brand">KOVA</span>
+          <span style="font-size:10px;color:#fff;letter-spacing:0.04em;text-transform:uppercase">Products</span>
+          <span style="font-size:10px;color:#fff;letter-spacing:0.04em;text-transform:uppercase">Returns</span>
+          <span style="font-size:10px;color:#fff;letter-spacing:0.04em;text-transform:uppercase">Privacy</span>
+        </div>
+        <span class="footer-copy">© 2026 KOVA. Run with reason.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-motion">
+    <div class="sec">Animaciones de entrada (scroll-triggered)</div>
+    <div class="motion-row" style="margin-bottom:20px">
+      <div class="motion-card">
+        <div class="motion-label">.reveal</div>
+        <div class="motion-val">opacity 0→1<br>translateY 14px→0<br>duration: 0.45s ease</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">.reveal-left</div>
+        <div class="motion-val">opacity 0→1<br>translateX -10px→0<br>duration: 0.4s ease</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">.reveal-title</div>
+        <div class="motion-val">opacity + translateY 8px<br>+ letter-spacing -0.06em→inherit<br>duration: 0.5s ease</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">.stagger-children</div>
+        <div class="motion-val">Cada hijo: delay +0.08s<br>hasta 10 hijos (0.72s max)<br>translateY 10px→0</div>
+      </div>
+    </div>
+
+    <div class="sec">Transiciones de componentes</div>
+    <div class="motion-row" style="margin-bottom:20px">
+      <div class="motion-card">
+        <div class="motion-label">Nav underline hover</div>
+        <div class="motion-val">translateY 4px→0<br>opacity 0→1<br>0.22s ease · 0.18s ease</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">CTA button hover</div>
+        <div class="motion-val">bg + color + box-shadow<br>duration: 0.15s ease</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">Mobile menu</div>
+        <div class="motion-val">translateY -100%→0<br>opacity 0→1<br>0.3s ease · 0.25s ease</div>
+      </div>
+      <div class="motion-card">
+        <div class="motion-label">Image scroll swap</div>
+        <div class="motion-val">opacity 0→1 en layers<br>duration: 0.5s ease<br>JS scroll progress</div>
+      </div>
+    </div>
+
+    <div class="sec">IntersectionObserver (threshold 0.12)</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:16px">Todos los elementos con <span style="font-family:monospace">.reveal</span>, <span style="font-family:monospace">.reveal-left</span>, <span style="font-family:monospace">.reveal-title</span> y <span style="font-family:monospace">.stagger-children</span> se observan con <span style="font-family:monospace">threshold: 0.12</span>. Al entrar en viewport se añade <span style="font-family:monospace">.is-visible</span> y el observer deja de escuchar (<span style="font-family:monospace">unobserve</span>). La animación ocurre una sola vez.</div>
+
+    <div class="sec">Demostración .reveal</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="anim-box hidden" id="anim-demo"></div>
+      <button onclick="toggleAnim()" style="font-size:12px;padding:6px 14px;border:0.5px solid var(--color-border-secondary);background:none;cursor:pointer;color:var(--color-text-primary);border-radius:var(--border-radius-md)">Toggle .is-visible</button>
+      <span style="font-size:11px;color:var(--color-text-secondary)">opacity + translateY(14px) → 0</span>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-tokens">
+    <div class="sec">Variables CSS (:root)</div>
+    <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:16px 18px;font-family:monospace;font-size:12px;line-height:2;color:var(--color-text-primary)">
+      <span style="color:var(--color-text-secondary)">:root {</span><br>
+      &nbsp;&nbsp;<span style="color:#b21235">--black</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#000000</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--white</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#ffffff</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--accent</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#b21235</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--gray-hero</span>:&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#dbdbdb</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--gray-light</span>:&nbsp;<span style="color:var(--color-text-primary)">#f5f5f5</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--gray-div</span>:&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#e0e0e0</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--gray-mid</span>:&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#808080</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--gray-bdr</span>:&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#b3b3b3</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--footer-bg</span>:&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#141414</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--gold</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">#f9a200</span>;<br>
+      &nbsp;&nbsp;<span style="color:#b21235">--pad</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-text-primary)">96px</span>;<br>
+      <span style="color:var(--color-text-secondary)">}</span>
+    </div>
+
+    <div class="sec" style="margin-top:20px">Tokens NO definidos (valores inline)</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.9;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px 16px">
+      <span style="font-family:monospace;color:var(--color-text-primary)">#9a0f2e</span> — accent hover (más oscuro, solo en :hover/:active de CTAs)<br>
+      <span style="font-family:monospace;color:var(--color-text-primary)">#383838</span> — border en rows oscuras de tablas (inline en .specs-row--hi)<br>
+      <span style="font-family:monospace;color:var(--color-text-primary)">#dedede</span> — border interno de specs-row__label (inline)<br>
+      <span style="font-family:monospace;color:var(--color-text-primary)">#e6e6e6</span> — review divider (inline en .review-card__divider)<br>
+      <span style="font-family:monospace;color:var(--color-text-primary)">#1f1f1f</span> — review text color (casi negro, no --black)<br>
+      <span style="font-family:monospace;color:var(--color-text-primary)">#555</span> — bundle-card__desc y review bio (gris medio oscuro)
+    </div>
+
+    <div class="sec" style="margin-top:20px">Diferencias clave vs. design system anterior</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:12px">
+        <span style="color:#b21235;font-family:monospace;min-width:14px">✗</span>
+        <span style="color:var(--color-text-secondary)">No hay <span style="font-family:monospace">#C8FF00</span> — el accent real es rojo <span style="font-family:monospace">#B21235</span>, no verde lima</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:12px">
+        <span style="color:#b21235;font-family:monospace;min-width:14px">✗</span>
+        <span style="color:var(--color-text-secondary)">No hay dark background base — el fondo es <span style="font-family:monospace">#ffffff</span>, negro solo en secciones específicas</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:12px">
+        <span style="color:#b21235;font-family:monospace;min-width:14px">✗</span>
+        <span style="color:var(--color-text-secondary)">No hay Space Mono — las fuentes son Syne (display/headings) + DM Sans (body/UI)</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:12px">
+        <span style="color:#b21235;font-family:monospace;min-width:14px">✗</span>
+        <span style="color:var(--color-text-secondary)">Sin border-radius generalizado — diseño angular intencional (0px en buttons, cards, tablas)</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:12px">
+        <span style="color:#b21235;font-family:monospace;min-width:14px">✗</span>
+        <span style="color:var(--color-text-secondary)">Las estrellas de reviews usan <span style="font-family:monospace">#B21235</span> (rojo), no <span style="font-family:monospace">#F9A200</span> (gold) — el gold solo es en el hero</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:12px">
+        <span style="color:green;font-family:monospace;min-width:14px">✓</span>
+        <span style="color:var(--color-text-secondary)">DM Sans confirmado (300/400/500/700/900) + Syne (700/800) — coincide</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function sw(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    const ids=['colors','type','space','comps','motion','tokens'];
+    t.classList.toggle('on',ids[i]===id);
+  });
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pane-'+id).classList.add('on');
+}
+function toggleAnim(){
+  document.getElementById('anim-demo').classList.toggle('hidden');
+}
+</script>
